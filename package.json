@@ -1,0 +1,22 @@
+{
+  "name": "website-link-checker",
+  "version": "1.0.0",
+  "description": "A reusable standalone tool to recursively check and report all link/loading statuses on a website.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "crawler",
+    "link-checker",
+    "website-audit",
+    "seo"
+  ],
+  "author": "Antigravity AI",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}

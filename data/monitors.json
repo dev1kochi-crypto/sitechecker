@@ -1,0 +1,29 @@
+{
+  "monitors": [
+    {
+      "id": "1779347373980",
+      "url": "https://weboxsolutions.com/",
+      "status": "UP",
+      "latency": "1696ms",
+      "lastChecked": "12:23:22 pm",
+      "error": null
+    },
+    {
+      "id": "1779688082639",
+      "url": "https://carplanet.ae/",
+      "status": "UP",
+      "latency": "1006ms",
+      "lastChecked": "12:27:21 pm",
+      "error": null
+    }
+  ],
+  "settings": {
+    "provider": "ultramsg",
+    "webhookUrl": "https://httpbin.org/post",
+    "ultramsgInstanceId": "instance176757",
+    "ultramsgToken": "pwqc1vjep48d9x32",
+    "ultramsgGroupJid": "120363428210631229@g.us",
+    "notificationEnabled": true,
+    "pagespeedApiKey": ""
+  }
+}

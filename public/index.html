@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mighty Auditor - Premium Website link and Performance Auditor</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="glow-bg">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-container">
+        <img src="logo.png" alt="Mighty Warners Logo" class="brand-logo">
+        <span class="logo-divider"></span>
+        <div class="logo-title">
+          <h1>Mighty<span>Auditor</span></h1>
+        </div>
+      </div>
+      <p class="subtitle">Premium Recursive Link Auditor, PageSpeed Analyst, and WhatsApp Uptime Monitor.</p>
+    </header>
+
+    <!-- Top Tab Navigation -->
+    <nav class="app-nav">
+      <button class="nav-tab active" data-tab="link-checker">
+        <i data-lucide="link"></i> Link Auditor
+      </button>
+      <!-- <button class="nav-tab" data-tab="pagespeed">
+        <i data-lucide="gauge"></i> PageSpeed Insights
+      </button>
+      <button class="nav-tab" data-tab="uptime-monitor">
+        <i data-lucide="shield-alert"></i> Uptime Monitor
+      </button> -->
+    </nav>
+
+    <!-- ============================================== -->
+    <!-- TAB CONTENT: LINK CHECKER -->
+    <!-- ============================================== -->
+    <div id="tab-link-checker" class="tab-content">
+      <!-- Scan Input Panel -->
+      <section class="glass-panel input-panel">
+        <form id="scan-form" class="scan-form">
+          <div class="input-wrapper">
+            <i data-lucide="globe" class="field-icon"></i>
+            <input type="url" id="target-url" placeholder="Enter website URL (e.g. https://weboxsolutions.com/)" required autocomplete="off">
+          </div>
+          <button type="submit" id="submit-btn">
+            <span>Start Scan</span>
+            <i data-lucide="play" class="btn-icon"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- Live Scanning Progress Panel -->
+      <section id="progress-panel" class="glass-panel progress-panel hidden">
+        <div class="progress-header">
+          <div class="status-indicator">
+            <span class="pulse-dot"></span>
+            <span id="status-text">Scanning website...</span>
+          </div>
+          <button id="cancel-btn" class="cancel-btn" type="button">
+            <i data-lucide="square" class="cancel-icon"></i> Stop Scan
+          </button>
+        </div>
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </section>
+
+      <!-- Metrics Cards Grid -->
+      <section id="metrics-grid" class="metrics-grid">
+        <div class="glass-panel metric-card" id="card-total">
+          <div class="metric-icon-wrapper total"><i data-lucide="activity"></i></div>
+          <div class="metric-info">
+            <h3>Total Checked</h3>
+            <span class="metric-value" id="val-total">0</span>
+          </div>
+        </div>
+        <div class="glass-panel metric-card" id="card-ok">
+          <div class="metric-icon-wrapper ok"><i data-lucide="check-circle-2"></i></div>
+          <div class="metric-info">
+            <h3>OK (2xx)</h3>
+            <span class="metric-value text-ok" id="val-ok">0</span>
+          </div>
+        </div>
+        <div class="glass-panel metric-card" id="card-redirect">
+          <div class="metric-icon-wrapper redirect"><i data-lucide="arrow-right-circle"></i></div>
+          <div class="metric-info">
+            <h3>Redirects (3xx)</h3>
+            <span class="metric-value text-redirect" id="val-redirect">0</span>
+          </div>
+        </div>
+        <div class="glass-panel metric-card" id="card-failed">
+          <div class="metric-icon-wrapper failed"><i data-lucide="alert-circle"></i></div>
+          <div class="metric-info">
+            <h3>Failed / Errors</h3>
+            <span class="metric-value text-failed" id="val-failed">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logs Console and Detailed Results Table -->
+      <div class="results-layout">
+        <!-- Live Log Stream -->
+        <section class="glass-panel log-section">
+          <div class="section-header">
+            <div class="header-title">
+              <i data-lucide="terminal"></i>
+              <h2>Live Crawl Activity</h2>
+            </div>
+            <button id="clear-log-btn" class="btn-icon-only" title="Clear logs"><i data-lucide="trash-2"></i></button>
+          </div>
+          <div id="log-console" class="log-console">
+            <div class="log-placeholder">Crawl console logs will stream here during execution.</div>
+          </div>
+        </section>
+
+        <!-- Detailed Results Table -->
+        <section class="glass-panel table-section">
+          <div class="table-controls">
+            <div class="search-wrapper-row">
+              <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search URLs...">
+              </div>
+              <button id="export-csv-btn" class="secondary-btn btn-export" type="button" title="Export full SEO report to CSV">
+                <i data-lucide="download"></i> Export CSV
+              </button>
+            </div>
+            <div class="filter-row">
+              <div class="filter-group">
+                <span class="filter-label">Filter Status:</span>
+                <div class="filter-tabs">
+                  <button class="filter-tab active" data-filter="all" type="button">All</button>
+                  <button class="filter-tab" data-filter="ok" type="button">OK</button>
+                  <button class="filter-tab" data-filter="redirect" type="button">Redirects</button>
+                  <button class="filter-tab" data-filter="failed" type="button">Failed</button>
+                </div>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label">SEO Columns:</span>
+                <select id="seo-view-select" class="form-select seo-select">
+                  <option value="overview">Overview (All)</option>
+                  <option value="titles">Page Titles</option>
+                  <option value="descriptions">Meta Descriptions</option>
+                  <option value="headings">H1 & H2 Headers</option>
+                  <option value="images">Images & ALT Text</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table id="results-table">
+              <thead>
+                <tr>
+                  <th style="width: 120px;">Status</th>
+                  <th>Target URL</th>
+                  <th style="width: 150px;">Content Type</th>
+                  <th style="width: 110px;">Word Count</th>
+                  <th style="width: 100px;">Inlinks</th>
+                  <th style="width: 100px;">Outlinks</th>
+                  <th style="width: 90px;">Time</th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody">
+                <tr class="table-placeholder-row">
+                  <td colspan="7" class="table-placeholder">No scan results to display. Submit a URL to begin.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB CONTENT: PAGESPEED AUDITOR -->
+    <!-- ============================================== -->
+    <div id="tab-pagespeed" class="tab-content hidden">
+      <!-- Input Panel -->
+      <section class="glass-panel input-panel">
+        <form id="pagespeed-form" class="scan-form">
+          <div class="input-wrapper">
+            <i data-lucide="globe" class="field-icon"></i>
+            <input type="url" id="pagespeed-url" placeholder="Enter webpage URL (e.g. https://weboxsolutions.com/)" required autocomplete="off">
+          </div>
+          <button type="submit" id="pagespeed-btn">
+            <span>Audit Performance</span>
+            <i data-lucide="gauge" class="btn-icon"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- PageSpeed Results Section -->
+      <div id="pagespeed-results" class="pagespeed-results-layout hidden">
+        
+        <!-- Quota/Warning Banner -->
+        <div id="pagespeed-warning-banner" class="warning-banner hidden">
+          <i data-lucide="alert-triangle"></i>
+          <span id="pagespeed-warning-text"></span>
+        </div>
+
+        <!-- Score Circular Meters (Mobile & Desktop) -->
+        <section class="glass-panel speed-gauge-panel">
+          <div class="gauge-card-split">
+            
+            <!-- Mobile Performance -->
+            <div class="gauge-card">
+              <div class="gauge-card-header">
+                <i data-lucide="smartphone" class="device-icon"></i>
+                <h2>Mobile Score</h2>
+              </div>
+              <div class="circle-gauge">
+                <svg viewBox="0 0 120 120" class="gauge-svg">
+                  <circle cx="60" cy="60" r="52" class="gauge-bg-circle"></circle>
+                  <circle cx="60" cy="60" r="52" id="speed-meter-circle-mobile" class="gauge-fill-circle" stroke-dasharray="327" stroke-dashoffset="327"></circle>
+                </svg>
+                <div id="speed-score-value-mobile" class="gauge-value">--</div>
+              </div>
+            </div>
+
+            <div class="gauge-divider"></div>
+
+            <!-- Desktop Performance -->
+            <div class="gauge-card">
+              <div class="gauge-card-header">
+                <i data-lucide="monitor" class="device-icon"></i>
+                <h2>Desktop Score</h2>
+              </div>
+              <div class="circle-gauge">
+                <svg viewBox="0 0 120 120" class="gauge-svg">
+                  <circle cx="60" cy="60" r="52" class="gauge-bg-circle"></circle>
+                  <circle cx="60" cy="60" r="52" id="speed-meter-circle-desktop" class="gauge-fill-circle" stroke-dasharray="327" stroke-dashoffset="327"></circle>
+                </svg>
+                <div id="speed-score-value-desktop" class="gauge-value">--</div>
+              </div>
+            </div>
+
+            <div class="speed-score-legend">
+              <span class="legend-item"><span class="legend-dot color-fail"></span> 0-49</span>
+              <span class="legend-item"><span class="legend-dot color-warn"></span> 50-89</span>
+              <span class="legend-item"><span class="legend-dot color-pass"></span> 90-100</span>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Speed Metrics Details -->
+        <section class="glass-panel speed-metrics-panel">
+          <div class="metrics-grid speed-metrics">
+            <div class="metric-card speed-card">
+              <h3>First Contentful Paint</h3>
+              <div class="device-values">
+                <div class="device-val"><i data-lucide="smartphone"></i> <span class="device-label">Mobile:</span> <span id="speed-val-fcp-mobile" class="val">--</span></div>
+                <div class="device-val"><i data-lucide="monitor"></i> <span class="device-label">Desktop:</span> <span id="speed-val-fcp-desktop" class="val">--</span></div>
+              </div>
+            </div>
+            <div class="metric-card speed-card">
+              <h3>Largest Contentful Paint</h3>
+              <div class="device-values">
+                <div class="device-val"><i data-lucide="smartphone"></i> <span class="device-label">Mobile:</span> <span id="speed-val-lcp-mobile" class="val">--</span></div>
+                <div class="device-val"><i data-lucide="monitor"></i> <span class="device-label">Desktop:</span> <span id="speed-val-lcp-desktop" class="val">--</span></div>
+              </div>
+            </div>
+            <div class="metric-card speed-card">
+              <h3>Time to Interactive</h3>
+              <div class="device-values">
+                <div class="device-val"><i data-lucide="smartphone"></i> <span class="device-label">Mobile:</span> <span id="speed-val-tti-mobile" class="val">--</span></div>
+                <div class="device-val"><i data-lucide="monitor"></i> <span class="device-label">Desktop:</span> <span id="speed-val-tti-desktop" class="val">--</span></div>
+              </div>
+            </div>
+            <div class="metric-card speed-card">
+              <h3>Speed Index</h3>
+              <div class="device-values">
+                <div class="device-val"><i data-lucide="smartphone"></i> <span class="device-label">Mobile:</span> <span id="speed-val-speedindex-mobile" class="val">--</span></div>
+                <div class="device-val"><i data-lucide="monitor"></i> <span class="device-label">Desktop:</span> <span id="speed-val-speedindex-desktop" class="val">--</span></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Recommendations / Diagnostics -->
+          <div class="diagnostics-section">
+            <div class="diagnostics-header">
+              <h3>Improvement Recommendations</h3>
+              <div class="device-toggle-buttons">
+                <button type="button" class="device-toggle-btn active" data-device="mobile"><i data-lucide="smartphone"></i> Mobile</button>
+                <button type="button" class="device-toggle-btn" data-device="desktop"><i data-lucide="monitor"></i> Desktop</button>
+              </div>
+            </div>
+            <ul id="speed-diagnostics-list" class="diagnostics-list">
+              <li class="placeholder-diagnostic">Diagnostics will load once the report completes.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Loading State -->
+      <div id="pagespeed-loading" class="glass-panel pagespeed-loading hidden">
+        <div class="loading-spinner"></div>
+        <p>Google Lighthouse is analyzing the page speed performance...</p>
+        <span>This takes about 10-15 seconds. Please wait.</span>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB CONTENT: UPTIME MONITOR -->
+    <!-- ============================================== -->
+    <div id="tab-uptime-monitor" class="tab-content hidden">
+      
+      <!-- Top Monitor Setup & Settings Controls -->
+      <div class="monitor-controls-row">
+        <!-- Add Monitor Panel -->
+        <section class="glass-panel add-monitor-panel">
+          <form id="add-monitor-form" class="scan-form">
+            <div class="input-wrapper">
+              <i data-lucide="plus-circle" class="field-icon"></i>
+              <input type="url" id="monitor-url" placeholder="Monitor site URL (e.g. https://weboxsolutions.com/)" required autocomplete="off">
+            </div>
+            <button type="submit" id="add-monitor-btn">
+              <span>Add Website</span>
+              <i data-lucide="plus" class="btn-icon"></i>
+            </button>
+          </form>
+        </section>
+
+        <!-- WhatsApp Alert Toggle and Settings Panel Trigger -->
+        <section class="glass-panel alert-settings-panel">
+          <div class="alert-status-info">
+            <div class="whatsapp-badge-wrapper">
+              <i data-lucide="message-square" class="whatsapp-badge-icon"></i>
+              <h3>WhatsApp Alerts</h3>
+            </div>
+            <span id="whatsapp-status-label" class="badge badge-inactive">Disabled</span>
+          </div>
+          <button id="open-settings-btn" class="settings-trigger-btn">
+            <i data-lucide="settings" class="btn-icon"></i> Setup WhatsApp Group
+          </button>
+        </section>
+      </div>
+
+      <!-- Monitor List Table -->
+      <section class="glass-panel monitor-table-panel">
+        <div class="section-header">
+          <div class="header-title">
+            <i data-lucide="activity"></i>
+            <h2>Monitored Websites</h2>
+          </div>
+          <span class="muted-note">(Audited automatically in the background every 2 minutes)</span>
+        </div>
+        
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 120px;">Uptime Status</th>
+                <th>Website URL</th>
+                <th>Latency</th>
+                <th>Last Checked</th>
+                <th style="width: 100px; text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="monitors-tbody">
+              <tr class="table-placeholder-row">
+                <td colspan="5" class="table-placeholder">No websites configured for monitoring. Add one above!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MODAL POPUP: WHATSAPP SETTINGS CONFIGURATION -->
+    <!-- ============================================== -->
+    <div id="settings-modal" class="modal-overlay hidden">
+      <div class="glass-panel modal-content">
+        <div class="modal-header">
+          <div class="modal-title">
+            <i data-lucide="message-square" class="text-ok"></i>
+            <h2>WhatsApp Notifications Integration</h2>
+          </div>
+          <button id="close-settings-btn" class="btn-icon-only"><i data-lucide="x"></i></button>
+        </div>
+
+        <form id="settings-form" class="settings-form">
+          <div class="form-group checkbox-group">
+            <label for="settings-enabled" class="checkbox-label">
+              <input type="checkbox" id="settings-enabled">
+              <span class="custom-checkbox"></span>
+              Enable Background Notifications
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="settings-pagespeed-key">Google PageSpeed API Key (Optional)</label>
+            <input type="text" id="settings-pagespeed-key" placeholder="Enter Google API Key (e.g. AIzaSy...)">
+            <span class="field-desc">Get a free key from Google Cloud Console to prevent "Quota Exceeded" errors on PageSpeed audits.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="settings-provider">Notification Provider</label>
+            <select id="settings-provider" class="form-select">
+              <option value="webhook">Custom Webhook POST Endpoint</option>
+              <option value="ultramsg">WhatsApp Group API (via UltraMsg)</option>
+            </select>
+          </div>
+
+          <!-- Webhook Settings -->
+          <div id="provider-fields-webhook" class="provider-fields">
+            <div class="form-group">
+              <label for="settings-webhook-url">Webhook URL</label>
+              <input type="url" id="settings-webhook-url" placeholder="https://api.example.com/notifications">
+              <span class="field-desc">Posts a JSON body `{"message": "..."}` on down/recovery triggers.</span>
+            </div>
+          </div>
+
+          <!-- UltraMsg Settings -->
+          <div id="provider-fields-ultramsg" class="provider-fields hidden">
+            <div class="form-group">
+              <label for="settings-instance-id">UltraMsg Instance ID</label>
+              <input type="text" id="settings-instance-id" placeholder="instance1234">
+            </div>
+            <div class="form-group">
+              <label for="settings-token">UltraMsg Token</label>
+              <input type="text" id="settings-token" placeholder="abcdef123456">
+            </div>
+            <div class="form-group">
+              <label for="settings-group-jid">WhatsApp Group JID or Phone Number</label>
+              <input type="text" id="settings-group-jid" placeholder="120363028302@g.us">
+              <span class="field-desc">Enter group ID (JID) or phone number with country code. E.g. `12036302@g.us` for groups.</span>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="test-alert-btn" class="secondary-btn">Test Notification</button>
+            <button type="submit" class="primary-btn">Save Configuration</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 Mighty Warners. Crafted for premium website link audit and quality analysis.</p>
+  </footer>
+
+  <!-- Client Script -->
+  <script src="app.js"></script>
+</body>
+</html>
